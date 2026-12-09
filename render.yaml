@@ -10,6 +10,8 @@ services:
         generateValue: true
       - key: AUTH_TRUST_HOST
         value: "true"
+      - key: AUTH_URL
+        value: https://novacart-backend-p435.onrender.com
       # Optional: set to a MongoDB Atlas URI for persistent data.
       # When empty, the container runs its own seeded MongoDB.
       - key: MONGODB_URI
