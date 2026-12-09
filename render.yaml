@@ -3,9 +3,12 @@ services:
     name: novacart-ecommerce
     runtime: node
     plan: free
-    buildCommand: npm install && npm run build
-    startCommand: npm start
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start -- -p $PORT
+    healthCheckPath: /api/products
     envVars:
+      - key: NODE_VERSION
+        value: "22"
       - key: NODE_ENV
         value: production
       - key: MONGODB_URI
@@ -14,3 +17,5 @@ services:
         generateValue: true
       - key: AUTH_URL
         sync: false
+      - key: AUTH_TRUST_HOST
+        value: "true"
