@@ -1,21 +1,16 @@
 services:
   - type: web
-    name: novacart-ecommerce
-    runtime: node
+    name: novacart-backend
+    runtime: docker
     plan: free
-    buildCommand: npm install --include=dev && npm run build
-    startCommand: npm start -- -p $PORT
+    dockerfilePath: ./Dockerfile
     healthCheckPath: /api/products
     envVars:
-      - key: NODE_VERSION
-        value: "22"
-      - key: NODE_ENV
-        value: production
-      - key: MONGODB_URI
-        sync: false
       - key: AUTH_SECRET
         generateValue: true
-      - key: AUTH_URL
-        sync: false
       - key: AUTH_TRUST_HOST
         value: "true"
+      # Optional: set to a MongoDB Atlas URI for persistent data.
+      # When empty, the container runs its own seeded MongoDB.
+      - key: MONGODB_URI
+        sync: false
