@@ -6,7 +6,7 @@ if [ -z "$MONGODB_URI" ]; then
   echo "[start] MONGODB_URI not set - starting embedded MongoDB"
   mkdir -p /tmp/mongo-data
   mongod --dbpath /tmp/mongo-data --bind_ip 127.0.0.1 --port 27017 \
-    --wiredTigerCacheSizeGB 0.1 --fork --logpath /tmp/mongod.log
+    --wiredTigerCacheSizeGB 0.25 --fork --logpath /tmp/mongod.log
   export MONGODB_URI="mongodb://127.0.0.1:27017/novacart_ecommerce"
   echo "[start] Seeding database"
   node node_modules/tsx/dist/cli.mjs scripts/seed.ts || echo "[start] seed failed (continuing)"
